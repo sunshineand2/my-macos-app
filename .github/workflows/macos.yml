@@ -1,20 +1,10 @@
-name: Run on macOS
-
-on:
-  workflow_dispatch: # Lets you trigger the run manually with a button
-  push:
-    branches: [ main ]
-
-jobs:
-  macos-job:
-    runs-on: macos-15
-    timeout-minutes: 15
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - name: Run script on macOS
-        run: |
-          chmod +x run.sh
-          ./run.sh
+workflows:
+  macos-workflow:
+    name: macOS Build Workflow
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    scripts:
+      - name: Check macOS environment
+        script: |
+          sw_vers
+          xcodebuild -version
